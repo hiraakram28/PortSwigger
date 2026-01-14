@@ -1,1 +1,18 @@
 # PortSwigger
+
+#Insufficient blacklisting of dangerous file types
+blacklisting is used to prevent users from uploading malicious files, but there are many alterantives file types that are not knows like .php5 and etc.
+
+when a server does not know how to execute files like .php it will just output the raw unproccessed data, to fix this developers will add "apache2.conf" so that the server is able to udnerstand PHP files.
+
+LoadModule php_module = loads the PHP into the system
+AddType application/x-httpd-php .php = tells the server what to do. So instead of senidng raw data it will execute the php code and then send it.
+
+directory-specific configuration files is ".htaccess". This is specific to each directory or if you want rules for a specific folder. .htaccess can ovverride or add to the global settings, enable/disable PHP for that folder.
+
+IIS servers use web.config for directory settings. web config file format : 
+<staticContent>
+    <mimeMap fileExtension=".json" mimeType="application/json" />
+    </staticContent>
+
+this means that the file extenstion .json should be treates as json files. A hacker can use web.config file and abuse the MIME system even if other web extensions are blacklisted.
