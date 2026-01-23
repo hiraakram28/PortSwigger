@@ -16,3 +16,10 @@ IIS servers use web.config for directory settings. web config file format :
     </staticContent>
 
 this means that the file extenstion .json should be treates as json files. A hacker can use web.config file and abuse the MIME system even if other web extensions are blacklisted.
+
+
+How some File uplaods are protected:
+Some servers ight try to verify some properties of an image and if you upload a PHP file this cannot be done as it does nto have any dimensions. 
+Some file type include a certain sequence of bytes in their header/footer like FF D8 FF in JPEG.
+
+Tools like ExifTool can create polyglot files that can contain malicious code. 
